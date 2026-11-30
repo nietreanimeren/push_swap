@@ -12,7 +12,8 @@
 
 NAME = push_swap
 
-SRCS = disorder.c push_swap.c lstutils.c
+SRCS = disorder.c push_swap.c lstutils.c operations_1.c \
+	   operations_2.c operations_3.c bubble_sort.c
 
 OBJS = $(SRCS:.c=.o)
 

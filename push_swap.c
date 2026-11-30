@@ -6,7 +6,7 @@
 /*   By: mpankrat <mpankrat@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 19:15:09 by mpankrat          #+#    #+#             */
-/*   Updated: 2026/11/26 20:01:43 by mpankrat         ###   ########.fr       */
+/*   Updated: 2026/11/27 20:39:49 by mpankrat         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,29 +24,65 @@ int main(int argc, char *argv[])
 	stack = NULL;
 	while (i >= 1)
 	{
-		stack = push(stack, ft_atoi(argv[i]));
+		stack = push(&stack, ft_atoi(argv[i]));
 		i--;
 	}
 	// print stack
 	i = 0;
-	printf("Current stack: ");
+	printf("Current stack\n");
 	ps_list *cur = stack;
 	while (cur)
 	{
-		printf("%d ", cur->data);
+		printf("%d\n", cur->data);
 		cur = cur->next;
 	}
 	printf("\n");
 	disorder = compute_disorder(stack);
 	printf("Disorder: %f\n", disorder);
-	pop(&stack);
-	printf("Post-Pop stack: ");
+	//pop(&stack);
+	ra(stack);
+	printf("Post-ra op stack\n");
 	ps_list *cur2 = stack;
 	while (cur2)
 	{
-		printf("%d ", cur2->data);
+		printf("%d\n", cur2->data);
 		cur2 = cur2->next;
 	}
+	// swap
+	sa(stack);
+	ps_list *cur3 = stack;
+	printf("Post swap-a stack\n");
+	while (cur3)
+	{
+		printf("%d\n", cur3->data);
+		cur3 = cur3->next;
+	}
+	// rra
+	rra(stack);
+	ps_list *cur4 = stack;
+	printf("post rra stack\n");
+	while (cur4)
+	{
+		printf("%d\n", cur4->data);
+		cur4 = cur4->next;
+	}
 
+	// bubble sort
+	ps_list *bubble = stack;
+	ps_list *b = {0};
+	printf("[ bubble sort ]");
+	bubble_sort(&bubble, &b);
+	printf("[post-bubble stack A]");
+	while (bubble)
+	{
+		printf("%d\n", bubble->data);
+		bubble = bubble->next;
+	}
+	printf("[post-bubble stack B]");
+	while(b)
+	{
+		printf("%d\n", b->data);
+		b = b->next;
+	}
 	return 0;
 }

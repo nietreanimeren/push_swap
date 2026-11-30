@@ -12,14 +12,14 @@
 
 #include "push_swap.h"
 
-ps_list *push(ps_list *top, int value)
+ps_list *push(ps_list **top, int value)
 {
 	ps_list	*n;
 	n = (ps_list *)malloc(sizeof(ps_list));
 	n->data = value;
-	n->next = top;
-	top = n;
-	return (top);
+	n->next = *top;
+	*top = n;
+	return (*top);
 }
 
 int pop(ps_list **stack)
@@ -55,17 +55,4 @@ int stack_size(ps_list *stack)
 	return (i);
 }
 
-void pa(ps_list *a, ps_list *b)
-{
-	int	b_top;
-
-	b_top = 0;
-	if (is_empty(&b))
-		return ;
-	while (b)
-		b = b->next;
-	b_top = b->data;
-	pop(&a);
-	push(b, b_top);
-}
 
