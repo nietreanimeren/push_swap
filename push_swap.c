@@ -6,7 +6,7 @@
 /*   By: mpankrat <mpankrat@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 19:15:09 by mpankrat          #+#    #+#             */
-/*   Updated: 2026/11/27 20:39:49 by mpankrat         ###   ########.fr       */
+/*   Updated: 2026/12/01 04:45:49 by mpankrat         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,7 @@ int main(int argc, char *argv[])
 		cur3 = cur3->next;
 	}
 	// rra
+	/*
 	rra(stack);
 	ps_list *cur4 = stack;
 	printf("post rra stack\n");
@@ -66,19 +67,41 @@ int main(int argc, char *argv[])
 		printf("%d\n", cur4->data);
 		cur4 = cur4->next;
 	}
+	*/
 
 	// bubble sort
+	/*
 	ps_list *bubble = stack;
-	ps_list *b = {0};
-	printf("[ bubble sort ]");
+	ps_list *b = NULL;
+	printf("[ bubble sort ]\n");
 	bubble_sort(&bubble, &b);
-	printf("[post-bubble stack A]");
+	printf("[post-bubble stack A]\n");
 	while (bubble)
 	{
 		printf("%d\n", bubble->data);
 		bubble = bubble->next;
 	}
-	printf("[post-bubble stack B]");
+	printf("\n[post-bubble stack B]\n");
+	while(b)
+	{
+		printf("%d\n", b->data);
+		b = b->next;
+	}
+	*/
+	
+
+	//radix sort
+	ps_list *bubble = stack;
+	ps_list *b = NULL;
+	printf("[ radix sort ]\n");
+	radix_sort(&bubble, &b);
+	printf("[post-radix stack A]\n");
+	while (bubble)
+	{
+		printf("%d\n", bubble->data);
+		bubble = bubble->next;
+	}
+	printf("\n[post-radix stack B]\n");
 	while(b)
 	{
 		printf("%d\n", b->data);

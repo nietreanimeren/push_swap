@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include <stdio.h>
 
 void pa(ps_list **a, ps_list **b)
 {
@@ -22,6 +23,7 @@ void pa(ps_list **a, ps_list **b)
 	b_top = (*b)->data;
 	pop(b);
 	*a = push(a, b_top);
+	printf("pa\n");
 }
 
 void pb(ps_list **a, ps_list **b)
@@ -34,6 +36,7 @@ void pb(ps_list **a, ps_list **b)
 	a_top = (*a)->data;
 	pop(a);
 	push(b, a_top);
+	printf("pb\n");
 }
 
 void ra(ps_list *a)

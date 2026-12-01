@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include <stdio.h>
 
 void	sa(ps_list *a)
 {
@@ -25,6 +26,7 @@ void	sa(ps_list *a)
 	a->prev = temp_list;
 	a->prev->data = a->data;
 	a->data = temp_data;
+	printf("sa\n");
 }
 
 void	sb(ps_list *b)

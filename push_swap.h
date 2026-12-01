@@ -6,7 +6,7 @@
 /*   By: mpankrat <mpankrat@student.42lisboa.com>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 23:20:20 by mpankrat          #+#    #+#             */
-/*   Updated: 2026/11/27 22:29:57 by mpankrat         ###   ########.fr       */
+/*   Updated: 2026/12/01 04:44:33 by mpankrat         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@ typedef struct	ps_list
 	int	data;
 	struct ps_list *next;
 	struct ps_list *prev;
+	int	index;
 }	ps_list;
 
 ps_list	*push(ps_list **top, int value);
@@ -27,6 +28,7 @@ void	push_back(ps_list **stack, ps_list *n);
 int		is_empty(ps_list **stack);
 int		stack_size(ps_list *stack);
 int		pop(ps_list **stack);
+int		is_sorted(ps_list **stack);
 
 void	pa(ps_list **a, ps_list **b);
 void	pb(ps_list **a, ps_list **b);
@@ -41,3 +43,7 @@ void	sb(ps_list *b);
 void	ss(ps_list *a, ps_list *b);
 
 void	bubble_sort(ps_list **a, ps_list **b);
+
+void	assign_indices(ps_list **stack);
+int		bit_zero(int index, int mask);
+void	radix_sort(ps_list **a, ps_list **b);

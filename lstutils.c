@@ -55,4 +55,10 @@ int stack_size(ps_list *stack)
 	return (i);
 }
 
+int	is_sorted(ps_list **stack)
+{
+	float	disorder;
 
+	disorder = compute_disorder(*stack);
+	return disorder == 0.0;
+}

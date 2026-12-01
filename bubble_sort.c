@@ -14,21 +14,15 @@
 
 void	bubble_sort(ps_list **a, ps_list **b)
 {
-	int		i;
-	int		size;
-
-	i = 0;
-	size = stack_size(*a);
-	while (i < size)
+	while (!is_sorted(a))
 	{
-		if ((*b)->data < (*a)->data)
-			pb(a, b);
-		if ((*a)->data < (*b)->data)
+		if ((*a)->data > (*a)->next->data)
+			sa(*a);
+		pb(a, b);
+		if (is_sorted(a) && stack_size(*a) > 0)
 		{
-			pb(a, b);
-			sb(*b);
-			pa(a, b);
+			while (stack_size(*b) > 0)
+				pa(a, b);
 		}
-		i++;
 	}
 }
