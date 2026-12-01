@@ -23,6 +23,7 @@ void	sa(ps_list **a)
 	first = *a;
 	second = first->next;
 	first->next = second->next;
+	second->next = first;
 	*a = second;
 	printf("sa\n");
 }
@@ -37,6 +38,7 @@ void	sb(ps_list **b)
 	first = *b;
 	second = first->next;
 	first->next = second->next;
+	second->next = first;
 	*b = second;
 	printf("sb\n");
 }
