@@ -15,60 +15,55 @@
 
 void pa(ps_list **a, ps_list **b)
 {
-	int		b_top;
-
-	b_top = 0;
 	if (is_empty(b))
 		return ;
-	b_top = (*b)->data;
-	pop(b);
-	*a = push(a, b_top);
+	push(b, a);
 	printf("pa\n");
 }
 
 void pb(ps_list **a, ps_list **b)
 {
-	int	a_top;
-
-	a_top = 0;
 	if (is_empty(a))
 		return ;
-	a_top = (*a)->data;
-	pop(a);
-	push(b, a_top);
+	push(a, b);
 	printf("pb\n");
 }
 
-void ra(ps_list *a)
+void ra(ps_list **a)
 {
-	int		temp_start;
+	ps_list	*first;
+	ps_list	*last;
 	
-	if (is_empty(&a))
+	if (is_empty(a) || !(*a)->next)
 		return ;
-	temp_start = a->data; // store top value pre-change
-	while (a->next)
-	{
-		a->data = a->next->data;
-		a = a->next;
-	}	// temp is going to store the last value after this loop ends.
-	a->data = temp_start; // end becomes start
+	first = *a;
+	*a = first->next;
+	last = *a;
+	first->next = NULL;
+	while (last->next)
+		last = last->next;
+	last->next = first;
+	printf("ra\n");
 }
 
-void rb(ps_list *b)
+void rb(ps_list **b)
 {
-	int		temp_start;
-	if (is_empty(&b))
+	ps_list *first;
+	ps_list	*last;
+
+	if (is_empty(b) || !(*b)->next)
 		return ;
-	temp_start = b->data;
-	while (b->next)
-	{
-		b->data = b->next->data;
-		b = b->next;
-	}
-	b->data = temp_start;
+	first = *b;
+	*b = first->next;
+	last = *b;
+	first->next = NULL;
+	while (last->next)
+		last = last->next;
+	last->next = first;
+	printf("rb\n");
 }
 
-void rr(ps_list *a, ps_list *b)
+void rr(ps_list **a, ps_list **b)
 {
 	ra(a);
 	rb(b);

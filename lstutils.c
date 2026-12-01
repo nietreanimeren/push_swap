@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-ps_list *push(ps_list **top, int value)
+ps_list *create_node(ps_list **top, int value)
 {
 	ps_list	*n;
 	n = (ps_list *)malloc(sizeof(ps_list));
@@ -20,6 +20,19 @@ ps_list *push(ps_list **top, int value)
 	n->next = *top;
 	*top = n;
 	return (*top);
+}
+
+void	*push(ps_list **src, ps_list **dest)
+{
+	ps_list	*temp_node;
+
+	temp_node = *src;
+	if (is_empty(src))
+		return NULL;
+	*src = temp_node->next;
+	temp_node->next = *dest;
+	*dest = temp_node;
+	return NULL;
 }
 
 int pop(ps_list **stack)

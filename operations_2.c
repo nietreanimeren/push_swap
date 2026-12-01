@@ -11,53 +11,44 @@
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include <stdio.h>
 
-void	rra(ps_list *a)
+void	rra(ps_list **a)
 {
-	int			temp_end;
-	ps_list		*temp_node;
-
-	if (is_empty(&a))
+	ps_list	*last;
+	ps_list *prev_last;
+	
+	if(is_empty(a) || !(*a)->next)
 		return ;
-	while (a->next)
-	{
-		temp_node = a;
-		a = a->next;
-		a->prev = temp_node;
-	}
-	temp_end = a->data; // this now holds the end
-	while (a->prev) // loop backwards 
-	{
-		a->data = a->prev->data;
-		a = a->prev;
-	}
-	a->data = temp_end;
+	prev_last = *a;
+	while (prev_last->next->next)
+		prev_last = prev_last->next;
+	last = prev_last->next;
+	prev_last->next = NULL;
+	last->next = *a;
+	*a = last;
+	printf("rra\n");
 }
 
-void	rrb(ps_list *b)
+void	rrb(ps_list **b)
 {
-	int			temp_end;
-	ps_list		*temp_node;
+	ps_list *last;
+	ps_list *prev_last;
 
-	if (is_empty(&b))
+	if (is_empty(b) || !(*b)->next)
 		return ;
-	while (b->next)
-	{
-		temp_node = b;
-		b = b->next;
-		b->prev = temp_node;
-	}
-	temp_end = b->data;
-	while(b->prev)
-	{
-		b->data = b->prev->data;
-		b = b->prev;
-	}
-	b->data = temp_end;
+	prev_last = *b;
+	while(prev_last->next->next)
+		prev_last = prev_last->next;
+	last = prev_last->next;
+	prev_last->next = NULL;
+	last->next = *b;
+	*b = last;
+	printf("rrb\n");
 }
 
-void	rrr(ps_list *a, ps_list *b)
+void	rrr(ps_list **a, ps_list **b)
 {
 	rra(a);
-	rra(b);
+	rrb(b);
 }

@@ -12,54 +12,64 @@
 
 #include "push_swap.h"
 
+int		get_max_bits(int size)
+{
+	int	bits;
+
+	bits = 0;
+	while ((size - 1) >> bits)
+		bits++;
+	return (bits);
+}
+
 void	assign_indices(ps_list **stack)
 {
-	int		i;
 	int		index;
+	ps_list	*curr;
 	ps_list	*temp;
 	
-	i = 0;
-	while (i < stack_size(*stack))
+	curr = *stack;
+	while (curr)
 	{
 		index = 0;
 		temp = *stack;
 		while (temp)
 		{
-			if (temp->data < (*stack)->data)
+			if (temp->data < curr->data)
 				index++;
 			temp = temp->next;
 		}
-		(*stack)->index = index;
-		(*stack) = (*stack)->next;
-		i++;
+		curr->index = index;
+		curr = curr->next;
 	}
-}
-
-int	bit_zero(int index, int mask)
-{
-	return (!(index & mask));
 }
 
 void	radix_sort(ps_list **a, ps_list **b)
 {
-	int		mask;
+	int		bit;
+	int		max_bits;
 	int		size;
+	int		i;
 
-	mask = 1;
+	bit = 0;
 	assign_indices(a);
-	while (!is_sorted(a))
+	size = stack_size(*a);
+	max_bits = get_max_bits(size);
+	if (is_sorted(a))
+		return ;
+	while (bit < max_bits)
 	{
-		size = stack_size(*a);
-		while (size > 0)
+		i = 0;
+		while (i < size)
 		{
-			if (bit_zero((*a)->data, mask)) // 1
+			if ((((*a)->index >> bit) & 1) == 0) // 0
 				pb(a, b);
 			else
-				ra(*a);
-			size--;
+				ra(a); // 1
+			i++;
 		}
-		while ((*b))
+		while (*b)
 			pa(a, b);
-		mask <<= 1;
+		bit++;
 	}
 }

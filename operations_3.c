@@ -13,39 +13,36 @@
 #include "push_swap.h"
 #include <stdio.h>
 
-void	sa(ps_list *a)
+void	sa(ps_list **a)
 {
-	int		temp_data;
-	ps_list	*temp_list;
+	ps_list	*first;
+	ps_list *second;
 
-	if (is_empty(&a) || !a->next)
+	if (is_empty(a) || !(*a)->next)
 		return ;
-	temp_data = a->data;
-	temp_list = a;
-	a = a->next;
-	a->prev = temp_list;
-	a->prev->data = a->data;
-	a->data = temp_data;
+	first = *a;
+	second = first->next;
+	first->next = second->next;
+	*a = second;
 	printf("sa\n");
 }
 
-void	sb(ps_list *b)
+void	sb(ps_list **b)
 {
-	int		temp_data;
-	ps_list	*temp_list;
+	ps_list	*first;
+	ps_list	*second;
 
-	if (is_empty(&b) || !b->next)
+	if (is_empty(b) || !(*b)->next)
 		return ;
-	temp_data = b->data;
-	temp_list = b;
-	b = b->next;
-	b-> prev = temp_list;
-	b->prev->data = b->data;
-	b->data = temp_data;
+	first = *b;
+	second = first->next;
+	first->next = second->next;
+	*b = second;
+	printf("sb\n");
 }
 
-void	ss(ps_list *a, ps_list *b)
+void	ss(ps_list **a, ps_list **b)
 {
 	sa(a);
-	sa(b);
+	sb(b);
 }

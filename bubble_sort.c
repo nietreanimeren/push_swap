@@ -17,7 +17,7 @@ void	bubble_sort(ps_list **a, ps_list **b)
 	while (!is_sorted(a))
 	{
 		if ((*a)->data > (*a)->next->data)
-			sa(*a);
+			sa(a);
 		pb(a, b);
 		if (is_sorted(a) && stack_size(*a) > 0)
 		{
