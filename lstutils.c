@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   lstutils.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mpankrat <mpankrat@student.42lisboa.com>   +#+  +:+       +#+        */
+/*   By: kagoncal <kagoncal@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 19:53:26 by mpankrat          #+#    #+#             */
-/*   Updated: 2026/11/26 19:55:50 by mpankrat         ###   ########.fr       */
+/*   Updated: 2026/12/09 19:19:06 by kagoncal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,8 @@ ps_list *create_node(ps_list **top, int value)
 {
 	ps_list	*n;
 	n = (ps_list *)malloc(sizeof(ps_list));
+	if (n == NULL)
+		return (NULL);
 	n->data = value;
 	n->next = *top;
 	*top = n;
@@ -57,7 +59,7 @@ int stack_size(ps_list *stack)
 {
 	int		i;
 
-	i = 0;	
+	i = 0;
 	if (is_empty(&stack))
 		return (0);
 	while (stack)

@@ -3,37 +3,40 @@
 /*                                                        :::      ::::::::   */
 /*   operations_1.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mpankrat <mpankrat@student.42lisboa.com>   +#+  +:+       +#+        */
+/*   By: kagoncal <kagoncal@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 20:23:28 by mpankrat          #+#    #+#             */
-/*   Updated: 2026/11/27 22:30:20 by mpankrat         ###   ########.fr       */
+/*   Updated: 2026/12/09 18:41:29 by kagoncal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <stdio.h>
 
-void pa(ps_list **a, ps_list **b)
+void	pa(ps_list **a, ps_list **b, t_config *cfg)
 {
 	if (is_empty(b))
 		return ;
 	push(b, a);
-	printf("pa\n");
+	if (cfg)
+		cfg->total_ops++;
+	ft_printf("pa\n");
 }
 
-void pb(ps_list **a, ps_list **b)
+void	pb(ps_list **a, ps_list **b, t_config *cfg)
 {
 	if (is_empty(a))
 		return ;
 	push(a, b);
-	printf("pb\n");
+	if (cfg)
+		cfg->total_ops++;
+	ft_printf("pb\n");
 }
 
-void ra(ps_list **a)
+void	ra(ps_list **a, t_config *cfg)
 {
 	ps_list	*first;
 	ps_list	*last;
-	
+
 	if (is_empty(a) || !(*a)->next)
 		return ;
 	first = *a;
@@ -43,10 +46,12 @@ void ra(ps_list **a)
 	while (last->next)
 		last = last->next;
 	last->next = first;
-	printf("ra\n");
+	if (cfg)
+		cfg->total_ops++;
+	ft_printf("ra\n");
 }
 
-void rb(ps_list **b)
+void	rb(ps_list **b, t_config *cfg)
 {
 	ps_list *first;
 	ps_list	*last;
@@ -60,11 +65,13 @@ void rb(ps_list **b)
 	while (last->next)
 		last = last->next;
 	last->next = first;
-	printf("rb\n");
+	if (cfg)
+		cfg->total_ops++;
+	ft_printf("rb\n");
 }
 
-void rr(ps_list **a, ps_list **b)
+void	rr(ps_list **a, ps_list **b, t_config *cfg)
 {
-	ra(a);
-	rb(b);
+	ra(a, cfg);
+	rb(b, cfg);
 }
