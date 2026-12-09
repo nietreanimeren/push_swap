@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   radix_sort.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mpankrat <mpankrat@student.42lisboa.com>   +#+  +:+       +#+        */
+/*   By: kagoncal <kagoncal@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 04:18:12 by mpankrat          #+#    #+#             */
-/*   Updated: 2026/12/01 04:45:50 by mpankrat         ###   ########.fr       */
+/*   Updated: 2026/12/09 18:38:16 by kagoncal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int		get_max_bits(int size)
+int	get_max_bits(int size)
 {
 	int	bits;
 
@@ -27,7 +27,7 @@ void	assign_indices(ps_list **stack)
 	int		index;
 	ps_list	*curr;
 	ps_list	*temp;
-	
+
 	curr = *stack;
 	while (curr)
 	{
@@ -44,12 +44,12 @@ void	assign_indices(ps_list **stack)
 	}
 }
 
-void	radix_sort(ps_list **a, ps_list **b)
+void	radix_sort(ps_list **a, ps_list **b, t_config *cfg)
 {
-	int		bit;
-	int		max_bits;
-	int		size;
-	int		i;
+	int	bit;
+	int	max_bits;
+	int	size;
+	int	i;
 
 	bit = 0;
 	assign_indices(a);
@@ -62,14 +62,14 @@ void	radix_sort(ps_list **a, ps_list **b)
 		i = 0;
 		while (i < size)
 		{
-			if ((((*a)->index >> bit) & 1) == 0) // 0
-				pb(a, b);
+			if ((((*a)->index >> bit) & 1) == 0)
+				pb(a, b, cfg);
 			else
-				ra(a); // 1
+				ra(a, cfg);
 			i++;
 		}
 		while (*b)
-			pa(a, b);
+			pa(a, b, cfg);
 		bit++;
 	}
 }

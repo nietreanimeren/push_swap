@@ -3,21 +3,20 @@
 /*                                                        :::      ::::::::   */
 /*   operations_2.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mpankrat <mpankrat@student.42lisboa.com>   +#+  +:+       +#+        */
+/*   By: kagoncal <kagoncal@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 21:56:45 by mpankrat          #+#    #+#             */
-/*   Updated: 2026/11/27 22:21:36 by mpankrat         ###   ########.fr       */
+/*   Updated: 2026/12/09 18:41:17 by kagoncal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <stdio.h>
 
-void	rra(ps_list **a)
+void	rra(ps_list **a, t_config *cfg)
 {
 	ps_list	*last;
 	ps_list *prev_last;
-	
+
 	if(is_empty(a) || !(*a)->next)
 		return ;
 	prev_last = *a;
@@ -27,10 +26,12 @@ void	rra(ps_list **a)
 	prev_last->next = NULL;
 	last->next = *a;
 	*a = last;
-	printf("rra\n");
+	if (cfg)
+		cfg->total_ops++;
+	ft_printf("rra\n");
 }
 
-void	rrb(ps_list **b)
+void	rrb(ps_list **b, t_config *cfg)
 {
 	ps_list *last;
 	ps_list *prev_last;
@@ -44,11 +45,13 @@ void	rrb(ps_list **b)
 	prev_last->next = NULL;
 	last->next = *b;
 	*b = last;
-	printf("rrb\n");
+	if (cfg)
+		cfg->total_ops++;
+	ft_printf("rrb\n");
 }
 
-void	rrr(ps_list **a, ps_list **b)
+void	rrr(ps_list **a, ps_list **b, t_config *cfg)
 {
-	rra(a);
-	rrb(b);
+	rra(a, cfg);
+	rrb(b, cfg);
 }

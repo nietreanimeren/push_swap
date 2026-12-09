@@ -1,39 +1,37 @@
-# **************************************************************************** #
-#                                                                              #
-#                                                         :::      ::::::::    #
-#    Makefile                                           :+:      :+:    :+:    #
-#                                                     +:+ +:+         +:+      #
-#    By: mpankrat <mpankrat@student.42lisboa.com>   +#+  +:+       +#+         #
-#                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2026/11/25 23:23:23 by mpankrat          #+#    #+#              #
-#    Updated: 2026/11/25 23:35:43 by mpankrat         ###   ########.fr        #
-#                                                                              #
-# **************************************************************************** #
+NAME		= push_swap
+PRINTF_DIR	= ft_printf
+FT_PRINTF	= $(PRINTF_DIR)/libftprintf.a
 
-NAME = push_swap
+SRCS		= disorder.c push_swap.c lstutils.c bench.c \
+			  operations_1.c operations_2.c operations_3.c \
+			  bubble_sort.c radix_sort.c \
+			  chunk_sort.c chunk_sort_utils.c \
+			  parsing.c minilibft.c
 
-SRCS = disorder.c push_swap.c lstutils.c operations_1.c \
-	   operations_2.c operations_3.c bubble_sort.c radix_sort.c
+OBJS		= $(SRCS:.c=.o)
 
-OBJS = $(SRCS:.c=.o)
+CC			= cc
 
-CC = cc
-
-CFLAGS = -Wall -Wextra -Werror
+CFLAGS		= -Wall -Wextra -Werror -I.
 
 all: $(NAME)
 
-$(NAME): $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
+$(NAME): $(FT_PRINTF) $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) $(FT_PRINTF) -o $(NAME)
+
+$(FT_PRINTF):
+	make -C $(PRINTF_DIR)
 
 %.o: %.c push_swap.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
 	rm -f $(OBJS)
+	make -C $(PRINTF_DIR) clean
 
 fclean: clean
 	rm -f $(NAME)
+	make -C $(PRINTF_DIR) fclean
 
 re: fclean all
 

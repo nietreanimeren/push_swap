@@ -3,60 +3,66 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mpankrat <mpankrat@student.42lisboa.com>   +#+  +:+       +#+        */
+/*   By: kagoncal <kagoncal@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 19:15:09 by mpankrat          #+#    #+#             */
-/*   Updated: 2026/12/01 04:45:49 by mpankrat         ###   ########.fr       */
+/*   Updated: 2026/12/09 19:37:48 by kagoncal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-#include <stdio.h> // these will be replaced with ft_printf and ft_atoi
-#include <string.h>
 
-int main(int argc, char *argv[])
+static void	init_config(t_config *cfg)
 {
-	ps_list			*stack;
-	int				i;
-	float			disorder;
+	if (!cfg)
+		return ;
+	cfg->strategy = 0;
+	cfg->bench = 0;
+	cfg->disorder = 0.0f;
+}
 
-	i = argc - 1;
-	disorder = 1.0;
-	stack = NULL;
-	while (i >= 1)
+static void	dispatch_sort(ps_list **a, ps_list **b, t_config *cfg)
+{
+	if (!a || !b || !cfg || *a == NULL || is_sorted(a))
+		return ;
+	if (cfg->strategy == 1)
+		bubble_sort(a, b, cfg);
+	else if (cfg->strategy == 2)
+		chunk_sort(a, b, cfg);
+	else if (cfg->strategy == 3)
+		radix_sort(a, b, cfg);
+	else
 	{
-		stack = create_node(&stack, atoi(argv[i]));
-		i--;
+		if (cfg->disorder < 0.2f)
+			bubble_sort(a, b, cfg);
+		else if (cfg->disorder < 0.5f)
+			chunk_sort(a, b, cfg);
+		else
+			radix_sort(a, b, cfg);
 	}
-	// print stack
-	i = 0;
-	printf("Current stack\n");
-	ps_list *cur = stack;
-	while (cur)
-	{
-		printf("%d\n", cur->data);
-		cur = cur->next;
-	}
-	printf("\n");
-	disorder = compute_disorder(stack);
-	printf("Disorder: %f\n", disorder);
+}
 
-	//radix sort
-	ps_list *bubble = stack;
-	ps_list *b = NULL;
-	printf("[ radix sort ]\n");
-	radix_sort(&bubble, &b);
-	printf("[post-radix stack A]\n");
-	while (bubble)
+int	main(int argc, char **argv)
+{
+	ps_list		*a;
+	ps_list		*b;
+	t_config	cfg;
+
+	if (argc < 2)
+		return (0);
+	a = NULL;
+	b = NULL;
+	init_config(&cfg);
+	if (parse_args(argc, argv, &a, &cfg) == 0)
 	{
-		printf("%d\n", bubble->data);
-		bubble = bubble->next;
+		write(2, "Error\n", 6);
+		free_stack(&a);
+		return (1);
 	}
-	printf("\n[post-radix stack B]\n");
-	while(b)
-	{
-		printf("%d\n", b->data);
-		b = b->next;
-	}
-	return 0;
+	cfg.disorder = compute_disorder(a);
+	dispatch_sort(&a, &b, &cfg);
+	print_bench(&cfg);
+	free_stack(&a);
+	free_stack(&b);
+	return (0);
 }
