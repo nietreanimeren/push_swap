@@ -4,50 +4,36 @@
 
 ## Description
 
-**push_swap** is a sorting algorithm project developed as part of the 42 curriculum. The objective is to sort a stack of integers using a restricted set of operations while minimizing the total number of operations performed.
+**push_swap** is a sorting algorithm project developed as part of the 42 curriculum. Its objective is to sort a stack of integers using a restricted set of operations while minimizing the total number of operations performed.
 
-The project works with two stacks:
+The program operates using two stacks:
 
-- **Stack A:** Contains the initial list of integers and is where the final sorted sequence must be placed.
+- **Stack A:** Contains the initial sequence of integers and must eventually contain the sorted sequence.
 - **Stack B:** An auxiliary stack used to temporarily store and reorganize elements during sorting.
 
-Instead of using traditional sorting operations, the program generates a sequence of instructions that manipulate the two stacks.
+Unlike traditional sorting algorithms, push_swap requires generating a sequence of instructions that manipulate the two stacks until Stack A is sorted in ascending order.
 
-The available operations include:
-
-| Operation | Description |
-|---|---|
-| `sa` | Swap the first two elements of A. |
-| `sb` | Swap the first two elements of B. |
-| `ss` | Swap the first two elements of both stacks. |
-| `pa` | Push the top element of B onto A. |
-| `pb` | Push the top element of A onto B. |
-| `ra` | Rotate A upwards. |
-| `rb` | Rotate B upwards. |
-| `rr` | Rotate both stacks upwards. |
-| `rra` | Reverse rotate A. |
-| `rrb` | Reverse rotate B. |
-| `rrr` | Reverse rotate both stacks. |
-
-The project implements three different sorting algorithms, alongside an adaptive strategy that selects an algorithm based on the initial disorder of the input.
+This implementation features three sorting algorithms, an adaptive algorithm-selection system, a dedicated small-stack sorting routine and a benchmarking mode.
 
 ## Features
 
-- Three sorting algorithms: Bubble Sort, Chunk Sort and Radix Sort.
+- Three sorting strategies: Bubble Sort, Chunk Sort and Radix Sort.
 - Adaptive algorithm selection based on input disorder.
+- Dedicated sorting routine for inputs containing five or fewer elements.
 - Manual algorithm selection through command-line flags.
-- Input validation, including duplicate detection and integer overflow protection.
-- Doubly linked list implementation for stack management.
-- Benchmark mode with operation statistics.
-- Individual operation counters and total operation tracking.
+- Input validation and duplicate detection.
+- Integer overflow protection.
+- Doubly linked list implementation.
+- Benchmark mode with detailed operation statistics.
+- Centralized operation counting.
 
 ## Instructions
 
 ### Requirements
 
-- A Unix-based operating system.
-- `cc` (or another compatible C compiler).
-- `make`.
+- Unix-based operating system.
+- C compiler (`cc`).
+- GNU Make.
 
 ### Compilation
 
@@ -64,9 +50,9 @@ Compile the project:
 make
 ```
 
-This generates the `push_swap` executable.
+The Makefile automatically compiles the `ft_printf` dependency before linking the final executable.
 
-The project uses the following compiler flags:
+The project is compiled using:
 
 ```bash
 -Wall -Wextra -Werror
@@ -74,23 +60,19 @@ The project uses the following compiler flags:
 
 ### Execution
 
-Run the program by providing a sequence of integers:
+Run the executable by providing a sequence of integers:
 
 ```bash
 ./push_swap 4 67 3 87 23
 ```
 
-You can also provide the numbers as a single quoted argument:
+The program outputs the instructions required to sort Stack A.
 
-```bash
-./push_swap "4 67 3 87 23"
-```
-
-The program outputs the sequence of operations required to sort Stack A.
+Invalid input, duplicate integers, malformed arguments and values outside the range of an `int` result in an error.
 
 ### Algorithm Selection
 
-The program supports four strategies:
+Four execution modes are available:
 
 | Flag | Strategy | Algorithm |
 |---|---|---|
@@ -111,17 +93,15 @@ Examples:
 ./push_swap --adaptive 4 67 3 87 23
 ```
 
-If no strategy is specified, adaptive mode is used by default.
+Adaptive mode is enabled by default when no algorithm flag is provided.
+
+**Small input optimization**
+
+Regardless of the selected strategy, inputs containing five or fewer elements are handled by a dedicated small-stack sorting routine.
 
 ### Benchmark Mode
 
-The benchmark mode provides information about the sorting process, including:
-
-- Initial disorder percentage.
-- Selected sorting strategy.
-- Algorithmic complexity.
-- Total number of operations.
-- Individual counts for all eleven operations.
+Benchmark mode provides information about the sorting process without changing the selected algorithm.
 
 Enable it using `--bench`:
 
@@ -129,7 +109,7 @@ Enable it using `--bench`:
 ./push_swap --bench 4 67 3 87 23
 ```
 
-You can combine it with a specific sorting strategy:
+It can also be combined with any algorithm selection flag:
 
 ```bash
 ./push_swap --simple --bench 4 67 3 87 23
@@ -137,7 +117,19 @@ You can combine it with a specific sorting strategy:
 ./push_swap --medium --bench 4 67 3 87 23
 
 ./push_swap --complex --bench 4 67 3 87 23
+
+./push_swap --adaptive --bench 4 67 3 87 23
 ```
+
+Benchmark output includes:
+
+- Initial disorder percentage.
+- Selected strategy.
+- Algorithmic complexity classification.
+- Total number of operations.
+- Individual counts for all eleven operations.
+
+Benchmark information is printed to standard error, keeping the generated sorting instructions on standard output.
 
 ### Cleaning
 
@@ -148,182 +140,289 @@ The Makefile provides the following commands:
 | `make` | Compiles the project. |
 | `make clean` | Removes object files. |
 | `make fclean` | Removes object files and the executable. |
-| `make re` | Recompiles the entire project. |
+| `make re` | Performs a complete recompilation. |
 
 ## Algorithms
 
-This project implements three sorting algorithms, each with different characteristics and performance trade-offs.
+The project implements three main sorting algorithms, each targeting different input characteristics and operation-count trade-offs.
 
-### 1. Bubble Sort (Simple)
+### 1. Small Stack Sorting
 
-**Time complexity:** O(n²)
+Inputs containing five or fewer elements are handled by a dedicated sorting routine instead of the three general-purpose algorithms.
 
-Bubble Sort is a simple sorting algorithm that repeatedly compares adjacent elements and swaps them when they are in the wrong order.
+This avoids the overhead of Bubble Sort, Chunk Sort or Radix Sort when dealing with very small stacks.
 
-In this implementation, the restricted stack operations require adapting the traditional algorithm to work with two stacks.
+#### Sorting 3 Elements
 
-The algorithm works by:
+**Maximum complexity: 3 operations**
 
-1. Comparing the first two elements of Stack A.
-2. Swapping them using `sa` if they are in the wrong order.
-3. Moving the top element of A to B using `pb`.
-4. Repeating the process until the remaining elements in A are sorted.
-5. Moving the elements back from B to A using `pa`.
+Sorting three elements is handled using a set of conditional checks based on the relative positions of the values.
 
-This approach allows the algorithm to sort the elements while respecting the limitations of the push_swap instruction set.
+There are six possible permutations of three distinct elements:
+
+| Initial order | Operations |
+|---|---|
+| `1 2 3` | Already sorted |
+| `1 3 2` | `rra`, `sa` |
+| `2 1 3` | `sa` |
+| `2 3 1` | `rra` |
+| `3 1 2` | `ra` |
+| `3 2 1` | `sa`, `rra` |
+
+The algorithm identifies the current arrangement and applies the necessary operations to produce an ascending sequence.
+
+Because there are only six possible arrangements, this approach guarantees a minimal or near-minimal operation sequence for every permutation.
+
+#### Sorting 5 Elements
+
+**Approach: Reduction to 3 Elements**
+
+Sorting five elements is achieved by temporarily moving the smallest elements to Stack B, sorting the remaining three elements, and then restoring the removed elements.
+
+The algorithm follows these steps:
+
+1. Find the smallest element in Stack A.
+2. Rotate A or reverse rotate A to bring that element to the top, choosing the direction requiring fewer operations.
+3. Push the smallest element to B using `pb`.
+4. Repeat until only three elements remain in A.
+5. Sort the remaining three elements using the dedicated three-element sorting routine.
+6. Restore the elements from B using `pa`.
+
+This reduces the problem of sorting five elements to sorting three elements, while preserving the relative ordering required for the final result.
 
 **Advantages:**
-- Simple implementation.
-- Easy to understand and debug.
-- Suitable for relatively small inputs.
+- Avoids unnecessary complexity for small inputs.
+- Uses specialized logic for a limited number of permutations.
+- Reduces operation counts compared with general-purpose sorting strategies.
+- Guarantees that small inputs are handled independently of the selected sorting mode.
+
+### 2. Bubble Sort (Simple)
+
+**Complexity classification: O(n²)**
+
+Bubble Sort repeatedly compares adjacent elements and swaps them whenever they are in the wrong order.
+
+In this implementation, the traditional algorithm is adapted to work with the restricted stack operations.
+
+The algorithm follows these steps:
+
+1. Compare the first two elements of Stack A.
+2. If they are out of order, swap them using `sa`.
+3. Push the top element of A to B using `pb`.
+4. Repeat until Stack A becomes sorted.
+5. Once A is sorted, restore all elements from B using `pa`.
+
+This approach uses Stack B as temporary storage while progressively organizing Stack A.
+
+**Advantages:**
+- Relatively simple implementation.
+- Easy to understand and maintain.
+- Suitable for smaller inputs.
 
 **Disadvantages:**
-- Quadratic time complexity.
-- Becomes inefficient as the input size increases.
-- Generates significantly more operations than the other algorithms for larger inputs.
+- Quadratic complexity.
+- Becomes inefficient for larger inputs.
+- Can generate considerably more operations than the other strategies.
 
-### 2. Chunk Sort (Medium)
+### 3. Chunk Sort (Medium)
 
-**Time complexity:** O(n√n)
+**Complexity classification: O(n√n)**
 
-Chunk Sort divides the input into smaller groups, or chunks, based on the relative ranks of the elements.
+Chunk Sort divides the input into smaller groups called chunks. Instead of attempting to sort the entire stack at once, it distributes elements into Stack B according to their normalized indices.
 
-Before sorting, every element receives an index representing its position in the sorted order. This allows the algorithm to work with normalized values instead of the original integers.
+The chunk size is calculated using the integer square root of the number of elements:
 
-The algorithm works in two main phases.
-
-**Phase 1: Distributing elements into chunks**
-
-1. Assign an index to every element according to its sorted position.
-2. Calculate the chunk size using the integer square root of the total number of elements.
-3. Identify elements belonging to the current chunk.
-4. Push those elements from A to B using `pb`.
-5. Continue until all elements have been distributed.
-
-**Phase 2: Reconstructing the sorted stack**
-
-1. Find the largest indexed element in Stack B.
-2. Calculate its position within the stack.
-3. Rotate B using either `rb` or `rrb`, choosing the direction requiring fewer rotations.
-4. Move the largest element back to A using `pa`.
-5. Repeat until Stack B is empty.
-
-Since the largest element is repeatedly moved back to A, the final stack is reconstructed in ascending order.
-
-**Advantages:**
-- More efficient than Bubble Sort for larger inputs.
-- Reduces unnecessary rotations by choosing the shortest direction.
-- Uses chunking to organize elements before reconstructing the sorted stack.
-
-**Disadvantages:**
-- Requires additional indexing logic.
-- Performance depends on chunk size and element distribution.
-- More complex to implement than Bubble Sort.
-
-### 3. Radix Sort (Complex)
-
-**Time complexity:** O(n log n)
-
-Radix Sort is a non-comparative sorting algorithm that processes numbers digit by digit. This implementation uses **Binary Least Significant Digit (LSD) Radix Sort**.
-
-Rather than sorting the original integers directly, the algorithm first assigns each element a normalized index representing its position in the sorted order.
-
-This is important because Radix Sort works particularly well with non-negative integer representations.
-
-The algorithm works as follows:
-
-**Phase 1: Index assignment**
-
-1. Iterate through every element in Stack A.
-2. Count how many elements have a smaller value.
-3. Assign that count as the element's index.
-
-For example, the values:
-
-```text
-[40, 10, 30, 20]
+```c
+chunk_size = ft_isqrt(size);
 ```
 
-Receive the following normalized indices:
+This allows the chunk size to scale with the input.
+
+**Index assignment**
+
+Before sorting, every element receives an index corresponding to its position in the final sorted order.
+
+For example:
 
 ```text
-[3, 0, 2, 1]
+Original:  [40, 10, 30, 20]
+Indices:   [3,  0,  2,  1]
 ```
 
-**Phase 2: Binary sorting**
+These indices allow the algorithm to operate on relative positions rather than the original integer values.
 
-The algorithm processes each bit of the normalized indices, starting with the least significant bit.
+**Phase 1: Distributing elements**
 
-For each bit position:
+1. Calculate the chunk size.
+2. Determine the maximum index belonging to the current chunk.
+3. Search Stack A for elements within the current chunk.
+4. Push matching elements to B using `pb`.
+5. If the pushed element is sufficiently far below the current chunk limit, rotate B using `rb`.
+6. Rotate A using `ra` when the top element does not belong to the current chunk.
+7. Repeat until all chunks have been distributed.
 
-1. Examine the binary representation of the top element's index.
-2. If the current bit is `0`, push the element to B using `pb`.
-3. If the current bit is `1`, rotate A using `ra`.
-4. Repeat until every element has been processed for that bit.
-5. Push all elements from B back to A using `pa`.
-6. Move to the next bit position.
+The additional rotation in B helps organize smaller indices towards the bottom of the stack, making the reconstruction phase more efficient.
 
-This process continues until every bit has been processed.
+**Phase 2: Reconstructing Stack A**
 
-Once all passes are completed, Stack A is sorted in ascending order.
+Once all elements have been transferred to B:
+
+1. Find the element with the largest index in B.
+2. Determine its current position.
+3. Calculate whether rotating upwards or reverse rotating requires fewer operations.
+4. Use `rb` or `rrb` to bring the largest element to the top.
+5. Push it back to A using `pa`.
+6. Repeat until B is empty.
+
+Since the largest remaining element is repeatedly transferred to A, the resulting stack is reconstructed in ascending order.
 
 **Advantages:**
-- Predictable performance.
-- Efficient for larger inputs.
-- Does not rely on comparisons between elements during the sorting passes.
-- Has a time complexity of O(n log n) for this integer-based implementation.
+- More scalable than Bubble Sort.
+- Uses chunking to organize elements before reconstruction.
+- Minimizes rotations when bringing elements back from B.
+- Adapts the chunk size to the input length.
 
 **Disadvantages:**
 - Requires an indexing step.
-- Performs multiple passes over the entire stack.
-- May generate unnecessary operations for small or nearly sorted inputs.
+- More complex than Bubble Sort.
+- Performance depends on chunk size and input distribution.
 
-### 4. Adaptive Strategy
+### 4. Radix Sort (Complex)
 
-In addition to the three individual algorithms, the project implements an adaptive strategy.
+**Complexity classification: O(n log n)**
 
-Rather than always using the same algorithm, adaptive mode evaluates the initial disorder of Stack A and selects the most appropriate sorting strategy.
+Radix Sort is a non-comparative sorting algorithm that processes numbers one bit at a time.
 
-The selection is based on the following thresholds:
+This implementation uses **Binary Least Significant Digit (LSD) Radix Sort**.
 
-| Initial disorder | Selected algorithm |
+As with Chunk Sort, the original integers are first assigned normalized indices. These indices are then processed through their binary representations.
+
+**Phase 1: Index assignment**
+
+Each element receives an index based on how many elements have a smaller value.
+
+For example:
+
+```text
+Original:  [40, 10, 30, 20]
+Indices:   [3,  0,  2,  1]
+```
+
+This normalization allows the algorithm to handle negative numbers and large integer values without requiring direct binary sorting of their original representations.
+
+**Phase 2: Binary sorting**
+
+The algorithm determines how many bits are required to represent the largest index.
+
+It then processes each bit, starting with the least significant bit.
+
+For every bit position:
+
+1. Examine the current element's index.
+2. If the current bit is `0`, push the element from A to B using `pb`.
+3. If the current bit is `1`, rotate A using `ra`.
+4. Continue until every element has been processed for that bit.
+5. Push all elements from B back to A using `pa`.
+6. Move to the next bit position.
+
+This process continues until every relevant bit has been processed.
+
+Once all passes are complete, Stack A contains the elements in ascending order.
+
+**Advantages:**
+- Predictable sorting passes.
+- Efficient for larger inputs.
+- Does not require comparisons between elements during the radix passes.
+- Scales well with the number of bits required to represent the normalized indices.
+
+**Disadvantages:**
+- Requires an initial indexing step.
+- Processes every element during each bit pass.
+- Can perform unnecessary operations on small or nearly sorted inputs.
+
+### 5. Adaptive Strategy
+
+In addition to the four individual sorting strategies, the project implements an adaptive selection system.
+
+Rather than always using the same algorithm, adaptive mode calculates the initial disorder of Stack A and selects a strategy based on the result.
+
+**Disorder calculation**
+
+Disorder is calculated by comparing every element with the elements that follow it.
+
+For every pair of elements:
+
+- If the earlier element is greater than the later element, the pair contributes one mistake.
+- Otherwise, the pair is considered correctly ordered.
+
+The final disorder percentage is calculated using:
+
+```text
+disorder = mistakes / total_pairs
+```
+
+This produces a value between 0 and 1, representing the proportion of incorrectly ordered pairs.
+
+**Algorithm selection**
+
+The adaptive strategy uses the following thresholds:
+
+| Disorder percentage | Selected strategy |
 |---|---|
 | Below 20% | Bubble Sort |
 | 20% to below 50% | Chunk Sort |
 | 50% or above | Radix Sort |
 
-The disorder percentage represents how far the initial stack is from being sorted.
+The selection is performed automatically before sorting begins.
 
-This approach allows the program to select a simpler algorithm for inputs that are already relatively ordered, while using more scalable algorithms for increasingly disordered inputs.
+This approach aims to avoid using unnecessarily complex algorithms on relatively ordered inputs while providing more scalable sorting methods for highly disordered inputs.
 
-The adaptive strategy aims to balance the number of operations performed with the characteristics of the input.
+**Small input exception**
+
+Inputs containing five or fewer elements bypass the adaptive algorithm selection and use the dedicated small-stack sorting routine.
 
 ## Technical Choices
 
 ### Doubly Linked Lists
 
-Both stacks are implemented using doubly linked lists.
+Both stacks are implemented using linked lists.
 
 Each node contains:
 
 - `data`: The integer stored in the node.
-- `next`: A pointer to the next node.
-- `prev`: A pointer to the previous node.
-- `index`: The normalized rank assigned to the element.
+- `next`: Pointer to the next element.
+- `prev`: Pointer to the previous element.
+- `index`: Normalized sorting index.
 
-This structure allows elements to be manipulated efficiently without requiring contiguous memory allocation.
+This structure allows the stacks to grow dynamically without requiring contiguous memory allocation.
 
 ### Normalized Indices
 
-Radix Sort and Chunk Sort use normalized indices rather than sorting the original integer values directly.
+Chunk Sort and Radix Sort use normalized indices instead of operating directly on the original integer values.
 
-This simplifies comparisons and makes the algorithms independent of the magnitude or sign of the original input values.
+This simplifies sorting and makes both algorithms independent of the magnitude and sign of the original values.
 
 ### Centralized Operations
 
-All stack operations are implemented separately from the sorting algorithms.
+All eleven push_swap operations are implemented separately from the sorting algorithms.
 
-This keeps the sorting logic independent of the underlying stack manipulation and allows operation counting to be handled centrally.
+This separates stack manipulation from sorting logic and allows operation counting to be handled centrally.
+
+Every executed operation updates its corresponding counter and the overall operation total.
+
+### Benchmark Configuration
+
+A shared configuration structure stores:
+
+- Selected strategy.
+- Benchmark state.
+- Disorder percentage.
+- Individual operation counters.
+- Total operation count.
+- Chunk size.
+- Resolved algorithm.
+
+This allows the sorting algorithms and operation implementations to share information without requiring separate tracking mechanisms.
 
 ## Team Contributions
 
@@ -331,31 +430,33 @@ This project was developed collaboratively by two students.
 
 ### mpankrat
 
-- Implementation of the stack operations.
+- Implementation of the eleven stack operations.
 - Implementation of Bubble Sort.
 - Implementation of Radix Sort.
 
 ### kagoncal
 
 - Implementation of Chunk Sort.
-- Implementation of argument parsing and input validation.
+- Implementation of argument parsing.
+- Input validation and duplicate detection.
 - Implementation of benchmark mode.
-- Integration of the sorting strategies and adaptive selection.
+- Integration of algorithm selection and adaptive strategy.
 
 Both contributors collaborated on the development and integration of the project.
 
 ## Resources
 
-The following resources were useful for understanding the algorithms, data structures and concepts used throughout the project.
+The following resources were useful throughout the development of this project.
 
 ### Documentation and References
 
 - [42 School](https://42.fr/) — Project curriculum and educational resources.
-- [GeeksforGeeks – Bubble Sort](https://www.geeksforgeeks.org/dsa/bubble-sort-algorithm/) — Explanation of Bubble Sort and its complexity.
-- [GeeksforGeeks – Radix Sort](https://www.geeksforgeeks.org/dsa/radix-sort/) — Explanation of Radix Sort and its variations.
-- [GeeksforGeeks – Linked Lists](https://www.geeksforgeeks.org/data-structures/linked-list/) — Reference for linked list data structures.
-- [Big-O Cheat Sheet](https://www.bigocheatsheet.com/) — Reference for algorithmic complexity and performance analysis.
-- [GNU Make Manual](https://www.gnu.org/software/make/manual/) — Documentation for the build system.
+- [GeeksforGeeks – Bubble Sort](https://www.geeksforgeeks.org/dsa/bubble-sort-algorithm/) — Bubble Sort fundamentals and complexity.
+- [GeeksforGeeks – Radix Sort](https://www.geeksforgeeks.org/dsa/radix-sort/) — Radix Sort fundamentals and implementation.
+- [GeeksforGeeks – Linked Lists](https://www.geeksforgeeks.org/data-structures/linked-list/) — Linked list data structures.
+- [Big-O Cheat Sheet](https://www.bigocheatsheet.com/) — Algorithmic complexity reference.
+- [GNU Make Manual](https://www.gnu.org/software/make/manual/) — Build system documentation.
+- [C Reference](https://en.cppreference.com/w/c.html) — C language documentation.
 
 ### AI Usage
 
@@ -363,14 +464,13 @@ AI tools were used as supplementary resources during the development of this pro
 
 Their usage included:
 
-- Helping explain sorting algorithms and their underlying concepts.
-- Clarifying algorithmic complexity and the trade-offs between different approaches.
-- Assisting with debugging and understanding potential implementation issues.
-- Helping organize and document the project, including the creation of this README.
+- Explaining sorting algorithms and their underlying concepts.
+- Clarifying algorithmic complexity and performance trade-offs.
+- Assisting with debugging and understanding implementation issues.
+- Discussing possible approaches to stack manipulation and sorting.
+- Assisting with project documentation and README organization.
 
-The actual implementation of the project was divided between the two contributors as described in the Team Contributions section.
-
-AI-generated explanations and suggestions were used as learning resources rather than substitutes for understanding the underlying implementations.
+AI-generated explanations and suggestions were used as learning resources. The implementation and development responsibilities were divided between the two contributors as described in the Team Contributions section.
 
 ## License
 
