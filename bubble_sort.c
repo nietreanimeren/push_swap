@@ -12,13 +12,12 @@
 
 #include "push_swap.h"
 
-
-void	bubble_sort(ps_list **a, ps_list **b, t_config *cfg)
+void	bubble_sort(t_lst **a, t_lst **b, t_config *cfg)
 {
 	while (!is_sorted(a))
 	{
 		if ((*a)->next && (*a)->data > (*a)->next->data)
-			sa(a, cfg);
+			sa(a, cfg, 0);
 		pb(a, b, cfg);
 		if (is_sorted(a) && stack_size(*a) > 0)
 		{

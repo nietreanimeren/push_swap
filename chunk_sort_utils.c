@@ -24,7 +24,7 @@ int	ft_isqrt(int n)
 	return (sqr);
 }
 
-int	get_pos_max(ps_list *stack)
+int	get_pos_max(t_lst *stack)
 {
 	int	max_idx;
 	int	pos_max;
@@ -48,7 +48,7 @@ int	get_pos_max(ps_list *stack)
 	return (pos_max);
 }
 
-int	has_in_range(ps_list *stack, int limit)
+int	has_in_range(t_lst *stack, int limit)
 {
 	while (stack != NULL)
 	{
@@ -59,18 +59,17 @@ int	has_in_range(ps_list *stack, int limit)
 	return (0);
 }
 
-void	push_chunk(ps_list **a, ps_list **b, int limit, int chunk_size,
-		t_config *cfg)
+void	push_chunk(t_lst **a, t_lst **b, int limit, t_config *cfg)
 {
 	while (has_in_range(*a, limit) == 1)
 	{
 		if ((*a)->index <= limit)
 		{
 			pb(a, b, cfg);
-			if (*b != NULL && (*b)->index < limit - (chunk_size / 2))
-				rb(b, cfg);
+			if (*b != NULL && (*b)->index < limit - (cfg->chunk_size / 2))
+				rb(b, cfg, 0);
 		}
 		else
-			ra(a, cfg);
+			ra(a, cfg, 0);
 	}
 }

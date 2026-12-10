@@ -12,10 +12,10 @@
 
 #include "push_swap.h"
 
-void	sa(ps_list **a, t_config *cfg)
+void	sa(t_lst **a, t_config *cfg, int is_ss)
 {
-	ps_list	*first;
-	ps_list *second;
+	t_lst	*first;
+	t_lst	*second;
 
 	if (is_empty(a) || !(*a)->next)
 		return ;
@@ -26,13 +26,14 @@ void	sa(ps_list **a, t_config *cfg)
 	*a = second;
 	if (cfg)
 		cfg->total_ops++;
-	ft_printf("sa\n");
+	if (is_ss == 0)
+		ft_printf("sa\n");
 }
 
-void	sb(ps_list **b, t_config *cfg)
+void	sb(t_lst **b, t_config *cfg, int is_ss)
 {
-	ps_list	*first;
-	ps_list	*second;
+	t_lst	*first;
+	t_lst	*second;
 
 	if (is_empty(b) || !(*b)->next)
 		return ;
@@ -43,11 +44,13 @@ void	sb(ps_list **b, t_config *cfg)
 	*b = second;
 	if (cfg)
 		cfg->total_ops++;
-	ft_printf("sb\n");
+	if (is_ss == 0)
+		ft_printf("sb\n");
 }
 
-void	ss(ps_list **a, ps_list **b, t_config *cfg)
+void	ss(t_lst **a, t_lst **b, t_config *cfg)
 {
-	sa(a, cfg);
-	sb(b, cfg);
+	sa(a, cfg, 1);
+	sb(b, cfg, 1);
+	ft_printf("ss\n");
 }

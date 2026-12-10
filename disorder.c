@@ -12,12 +12,12 @@
 
 #include "push_swap.h"
 
-float	compute_disorder(ps_list *lst)
+float	compute_disorder(t_lst *lst)
 {
-	int					mistakes;
-	int					total_pairs;
-	ps_list	*a;
-	ps_list	*b;
+	t_lst	*a;
+	t_lst	*b;
+	int		mistakes;
+	int		total_pairs;
 
 	mistakes = 0;
 	total_pairs = 0;

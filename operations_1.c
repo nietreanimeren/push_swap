@@ -12,30 +12,28 @@
 
 #include "push_swap.h"
 
-void	pa(ps_list **a, ps_list **b, t_config *cfg)
+void	pa(t_lst **a, t_lst **b, t_config *cfg)
 {
 	if (is_empty(b))
 		return ;
 	push(b, a);
-	if (cfg)
-		cfg->total_ops++;
+	count_op(cfg, OP_PA);
 	ft_printf("pa\n");
 }
 
-void	pb(ps_list **a, ps_list **b, t_config *cfg)
+void	pb(t_lst **a, t_lst **b, t_config *cfg)
 {
 	if (is_empty(a))
 		return ;
 	push(a, b);
-	if (cfg)
-		cfg->total_ops++;
+	count_op(cfg, OP_PB);
 	ft_printf("pb\n");
 }
 
-void	ra(ps_list **a, t_config *cfg)
+void	ra(t_lst **a, t_config *cfg, int is_rr)
 {
-	ps_list	*first;
-	ps_list	*last;
+	t_lst	*first;
+	t_lst	*last;
 
 	if (is_empty(a) || !(*a)->next)
 		return ;
@@ -46,15 +44,17 @@ void	ra(ps_list **a, t_config *cfg)
 	while (last->next)
 		last = last->next;
 	last->next = first;
-	if (cfg)
-		cfg->total_ops++;
-	ft_printf("ra\n");
+	if (is_rr == 0)
+	{
+		count_op(cfg, OP_RA);
+		ft_printf("ra\n");
+	}
 }
 
-void	rb(ps_list **b, t_config *cfg)
+void	rb(t_lst **b, t_config *cfg, int is_rr)
 {
-	ps_list *first;
-	ps_list	*last;
+	t_lst	*first;
+	t_lst	*last;
 
 	if (is_empty(b) || !(*b)->next)
 		return ;
@@ -65,13 +65,17 @@ void	rb(ps_list **b, t_config *cfg)
 	while (last->next)
 		last = last->next;
 	last->next = first;
-	if (cfg)
-		cfg->total_ops++;
-	ft_printf("rb\n");
+	if (is_rr == 0)
+	{
+		count_op(cfg, OP_RB);
+		ft_printf("rb\n");
+	}
 }
 
-void	rr(ps_list **a, ps_list **b, t_config *cfg)
+void	rr(t_lst **a, t_lst **b, t_config *cfg)
 {
-	ra(a, cfg);
-	rb(b, cfg);
+	ra(a, cfg, 1);
+	rb(b, cfg, 1);
+	count_op(cfg, OP_RR);
+	ft_printf("rr\n");
 }

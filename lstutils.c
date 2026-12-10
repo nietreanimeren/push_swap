@@ -12,10 +12,11 @@
 
 #include "push_swap.h"
 
-ps_list *create_node(ps_list **top, int value)
+t_lst	*create_node(t_lst **top, int value)
 {
-	ps_list	*n;
-	n = (ps_list *)malloc(sizeof(ps_list));
+	t_lst	*n;
+
+	n = (t_lst *)malloc(sizeof(t_lst));
 	if (n == NULL)
 		return (NULL);
 	n->data = value;
@@ -24,38 +25,32 @@ ps_list *create_node(ps_list **top, int value)
 	return (*top);
 }
 
-void	*push(ps_list **src, ps_list **dest)
+void	*push(t_lst **src, t_lst **dest)
 {
-	ps_list	*temp_node;
+	t_lst	*temp_node;
 
 	temp_node = *src;
 	if (is_empty(src))
-		return NULL;
+		return (NULL);
 	*src = temp_node->next;
 	temp_node->next = *dest;
 	*dest = temp_node;
-	return NULL;
+	return (NULL);
 }
 
-int pop(ps_list **stack)
+int	pop(t_lst **stack)
 {
-	ps_list *temp;
+	t_lst	*temp;
 
 	if (is_empty(stack))
 		return (-1);
-
 	temp = *stack;
 	*stack = (*stack)->next;
 	free(temp);
 	return (0);
 }
 
-int is_empty(ps_list **stack)
-{
-	return *stack == NULL;
-}
-
-int stack_size(ps_list *stack)
+int	stack_size(t_lst *stack)
 {
 	int		i;
 
@@ -70,10 +65,10 @@ int stack_size(ps_list *stack)
 	return (i);
 }
 
-int	is_sorted(ps_list **stack)
+int	is_sorted(t_lst **stack)
 {
 	float	disorder;
 
 	disorder = compute_disorder(*stack);
-	return disorder == 0.0;
+	return (disorder == 0.0);
 }

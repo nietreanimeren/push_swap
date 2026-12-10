@@ -22,11 +22,11 @@ int	get_max_bits(int size)
 	return (bits);
 }
 
-void	assign_indices(ps_list **stack)
+void	assign_indices(t_lst **stack)
 {
 	int		index;
-	ps_list	*curr;
-	ps_list	*temp;
+	t_lst	*curr;
+	t_lst	*temp;
 
 	curr = *stack;
 	while (curr)
@@ -44,20 +44,18 @@ void	assign_indices(ps_list **stack)
 	}
 }
 
-void	radix_sort(ps_list **a, ps_list **b, t_config *cfg)
+void	radix_sort(t_lst **a, t_lst **b, t_config *cfg)
 {
 	int	bit;
-	int	max_bits;
 	int	size;
 	int	i;
 
 	bit = 0;
 	assign_indices(a);
 	size = stack_size(*a);
-	max_bits = get_max_bits(size);
 	if (is_sorted(a))
 		return ;
-	while (bit < max_bits)
+	while (bit < get_max_bits(size))
 	{
 		i = 0;
 		while (i < size)
@@ -65,11 +63,28 @@ void	radix_sort(ps_list **a, ps_list **b, t_config *cfg)
 			if ((((*a)->index >> bit) & 1) == 0)
 				pb(a, b, cfg);
 			else
-				ra(a, cfg);
+				ra(a, cfg, 0);
 			i++;
 		}
 		while (*b)
 			pa(a, b, cfg);
 		bit++;
 	}
+}
+
+void	sort_three(t_lst **a, t_config *cfg)
+{
+	int	first;
+	int	second;
+	int	third;
+
+	first = (*a)->data;
+	second = (*a)->next->data;
+	third = (*a)->next->next->data;
+	if (first > second && first > third)
+		ra(a, cfg, 0);
+	else if (second > first && second > third)
+		rra(a, cfg, 0);
+	if ((*a)->data > (*a)->next->data)
+		sa(a, cfg, 0);
 }

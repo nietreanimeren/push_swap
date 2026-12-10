@@ -20,20 +20,16 @@ int	parse_int(const char *str, int *out)
 
 	if (str == NULL || out == NULL || str[0] == '\0')
 		return (0);
-	i = 0;
+	i = (str[0] == '+' || str[0] == '-');
 	sign = 1;
-	if (str[i] == '+' || str[i] == '-')
-	{
-		if (str[i] == '-')
-			sign = -1;
-		i++;
-	}
+	if (str[0] == '-')
+		sign = -1;
 	if (str[i] == '\0')
 		return (0);
 	val = 0;
 	while (str[i] != '\0')
 	{
-		if (str[i] && (str[i] < '0' || str[i] > '9'))
+		if (str[i] < '0' || str[i] > '9')
 			return (0);
 		val = val * 10 + (str[i] - '0');
 		if ((val * sign) > INT_MAX || (val * sign) < INT_MIN)
@@ -51,34 +47,21 @@ int	parse_flag(const char *arg, int *strategy, int *bench)
 	if (arg == NULL || arg[0] != '-' || arg[1] != '-')
 		return (0);
 	if (ft_strcmp(arg, "--simple") == 0)
-	{
 		*strategy = 1;
-		return (1);
-	}
-	if (ft_strcmp(arg, "--medium") == 0)
-	{
+	else if (ft_strcmp(arg, "--medium") == 0)
 		*strategy = 2;
-		return (1);
-	}
-	if (ft_strcmp(arg, "--complex") == 0)
-	{
+	else if (ft_strcmp(arg, "--complex") == 0)
 		*strategy = 3;
-		return (1);
-	}
-	if (ft_strcmp(arg, "--adaptive") == 0)
-	{
+	else if (ft_strcmp(arg, "--adaptive") == 0)
 		*strategy = 0;
-		return (1);
-	}
-	if (ft_strcmp(arg, "--bench") == 0)
-	{
+	else if (ft_strcmp(arg, "--bench") == 0)
 		*bench = 1;
-		return (1);
-	}
-	return (-1);
+	else
+		return (-1);
+	return (1);
 }
 
-int	has_duplicate(ps_list *stack, int value)
+int	has_duplicate(t_lst *stack, int value)
 {
 	while (stack != NULL)
 	{
@@ -89,7 +72,7 @@ int	has_duplicate(ps_list *stack, int value)
 	return (0);
 }
 
-int	add_number_to_stack(ps_list **a, const char *str)
+int	add_number_to_stack(t_lst **a, const char *str)
 {
 	int	val;
 
@@ -102,21 +85,7 @@ int	add_number_to_stack(ps_list **a, const char *str)
 	return (1);
 }
 
-void	free_stack(ps_list **stack)
-{
-	ps_list	*tmp;
-
-	if (!stack)
-		return ;
-	while (*stack != NULL)
-	{
-		tmp = (*stack)->next;
-		free(*stack);
-		*stack = tmp;
-	}
-}
-
-int	parse_args(int argc, char **argv, ps_list **a, t_config *cfg)
+int	parse_args(int argc, char **argv, t_lst **a, t_config *cfg)
 {
 	int	i;
 	int	flag_res;
@@ -127,18 +96,12 @@ int	parse_args(int argc, char **argv, ps_list **a, t_config *cfg)
 	while (i >= 1)
 	{
 		flag_res = parse_flag(argv[i], &cfg->strategy, &cfg->bench);
+		if (flag_res == 0 && add_number_to_stack(a, argv[i]) == 0)
+			flag_res = -1;
 		if (flag_res == -1)
 		{
 			free_stack(a);
 			return (0);
-		}
-		if (flag_res == 0)
-		{
-			if (add_number_to_stack(a, argv[i]) == 0)
-			{
-				free_stack(a);
-				return (0);
-			}
 		}
 		i--;
 	}

@@ -6,7 +6,7 @@ SRCS		= disorder.c push_swap.c lstutils.c bench.c \
 			  operations_1.c operations_2.c operations_3.c \
 			  bubble_sort.c radix_sort.c \
 			  chunk_sort.c chunk_sort_utils.c \
-			  parsing.c minilibft.c
+			  parsing.c minilibft.c stackutils.c
 
 OBJS		= $(SRCS:.c=.o)
 
@@ -33,6 +33,7 @@ fclean: clean
 	rm -f $(NAME)
 	make -C $(PRINTF_DIR) fclean
 
-re: fclean all
+re: fclean
+	$(MAKE) all
 
 .PHONY: all clean fclean re

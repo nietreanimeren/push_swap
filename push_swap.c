@@ -14,38 +14,52 @@
 
 static void	init_config(t_config *cfg)
 {
+	int	i;
+
 	if (!cfg)
 		return ;
 	cfg->strategy = 0;
 	cfg->bench = 0;
 	cfg->disorder = 0.0f;
+	cfg->total_ops = 0;
+	cfg->chunk_size = 0;
+	cfg->algo = 0;
+	i = 0;
+	while (i < 11)
+		cfg->ops[i++] = 0;
 }
 
-static void	dispatch_sort(ps_list **a, ps_list **b, t_config *cfg)
+static void	pick_algo(t_config *cfg)
+{
+	cfg->algo = cfg->strategy;
+	if (cfg->algo != 0)
+		return ;
+	if (cfg->disorder < 0.2f)
+		cfg->algo = 1;
+	else if (cfg->disorder < 0.5f)
+		cfg->algo = 2;
+	else
+		cfg->algo = 3;
+}
+
+static void	dispatch_sort(t_lst **a, t_lst **b, t_config *cfg)
 {
 	if (!a || !b || !cfg || *a == NULL || is_sorted(a))
 		return ;
-	if (cfg->strategy == 1)
+	if (stack_size(*a) == 3)
+		sort_three(a, cfg);
+	if (cfg->algo == 1)
 		bubble_sort(a, b, cfg);
-	else if (cfg->strategy == 2)
+	else if (cfg->algo == 2)
 		chunk_sort(a, b, cfg);
-	else if (cfg->strategy == 3)
+	else if (cfg->algo == 3)
 		radix_sort(a, b, cfg);
-	else
-	{
-		if (cfg->disorder < 0.2f)
-			bubble_sort(a, b, cfg);
-		else if (cfg->disorder < 0.5f)
-			chunk_sort(a, b, cfg);
-		else
-			radix_sort(a, b, cfg);
-	}
 }
 
 int	main(int argc, char **argv)
 {
-	ps_list		*a;
-	ps_list		*b;
+	t_lst		*a;
+	t_lst		*b;
 	t_config	cfg;
 
 	if (argc < 2)
@@ -60,6 +74,7 @@ int	main(int argc, char **argv)
 		return (1);
 	}
 	cfg.disorder = compute_disorder(a);
+	pick_algo(&cfg);
 	dispatch_sort(&a, &b, &cfg);
 	print_bench(&cfg);
 	free_stack(&a);

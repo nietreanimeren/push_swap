@@ -23,3 +23,32 @@ int	ft_strcmp(const char *s1, const char *s2)
 		i++;
 	return ((unsigned char)s1[i] - (unsigned char)s2[i]);
 }
+
+void	put_nbr_fd(int fd, int n)
+{
+	long	nb;
+	char	c;
+
+	nb = n;
+	if (nb < 0)
+	{
+		write(fd, "-", 1);
+		nb = -nb;
+	}
+	if (nb >= 10)
+		put_nbr_fd(fd, nb / 10);
+	c = (nb % 10) + '0';
+	write(fd, &c, 1);
+}
+
+void	put_str_fd(int fd, char *s)
+{
+	size_t	len;
+
+	if (!s)
+		return ;
+	len = 0;
+	while (s[len])
+		len++;
+	write(fd, s, len);
+}
