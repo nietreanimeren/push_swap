@@ -6,7 +6,7 @@
 /*   By: kagoncal <kagoncal@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 04:18:12 by mpankrat          #+#    #+#             */
-/*   Updated: 2026/12/09 18:38:16 by kagoncal         ###   ########.fr       */
+/*   Updated: 2026/12/10 13:37:49 by kagoncal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,21 +70,4 @@ void	radix_sort(t_lst **a, t_lst **b, t_config *cfg)
 			pa(a, b, cfg);
 		bit++;
 	}
-}
-
-void	sort_three(t_lst **a, t_config *cfg)
-{
-	int	first;
-	int	second;
-	int	third;
-
-	first = (*a)->data;
-	second = (*a)->next->data;
-	third = (*a)->next->next->data;
-	if (first > second && first > third)
-		ra(a, cfg, 0);
-	else if (second > first && second > third)
-		rra(a, cfg, 0);
-	if ((*a)->data > (*a)->next->data)
-		sa(a, cfg, 0);
 }

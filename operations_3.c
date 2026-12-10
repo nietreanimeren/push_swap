@@ -6,7 +6,7 @@
 /*   By: kagoncal <kagoncal@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 22:21:54 by mpankrat          #+#    #+#             */
-/*   Updated: 2026/12/09 18:42:16 by kagoncal         ###   ########.fr       */
+/*   Updated: 2026/12/10 13:41:48 by kagoncal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,10 +24,11 @@ void	sa(t_lst **a, t_config *cfg, int is_ss)
 	first->next = second->next;
 	second->next = first;
 	*a = second;
-	if (cfg)
-		cfg->total_ops++;
 	if (is_ss == 0)
+	{
+		count_op(cfg, OP_SA);
 		ft_printf("sa\n");
+	}
 }
 
 void	sb(t_lst **b, t_config *cfg, int is_ss)
@@ -42,15 +43,17 @@ void	sb(t_lst **b, t_config *cfg, int is_ss)
 	first->next = second->next;
 	second->next = first;
 	*b = second;
-	if (cfg)
-		cfg->total_ops++;
 	if (is_ss == 0)
+	{
+		count_op(cfg, OP_SB);
 		ft_printf("sb\n");
+	}
 }
 
 void	ss(t_lst **a, t_lst **b, t_config *cfg)
 {
 	sa(a, cfg, 1);
 	sb(b, cfg, 1);
+	count_op(cfg, OP_SS);
 	ft_printf("ss\n");
 }

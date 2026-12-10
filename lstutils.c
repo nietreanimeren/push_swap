@@ -6,7 +6,7 @@
 /*   By: kagoncal <kagoncal@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 19:53:26 by mpankrat          #+#    #+#             */
-/*   Updated: 2026/12/09 19:19:06 by kagoncal         ###   ########.fr       */
+/*   Updated: 2026/12/10 14:27:11 by kagoncal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,8 +67,14 @@ int	stack_size(t_lst *stack)
 
 int	is_sorted(t_lst **stack)
 {
-	float	disorder;
+	t_lst	*node;
 
-	disorder = compute_disorder(*stack);
-	return (disorder == 0.0);
+	node = *stack;
+	while (node != NULL && node->next != NULL)
+	{
+		if (node->data > node->next->data)
+			return (0);
+		node = node->next;
+	}
+	return (1);
 }

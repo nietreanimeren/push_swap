@@ -6,7 +6,7 @@
 /*   By: kagoncal <kagoncal@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 19:15:09 by mpankrat          #+#    #+#             */
-/*   Updated: 2026/12/09 19:37:48 by kagoncal         ###   ########.fr       */
+/*   Updated: 2026/12/10 13:36:12 by kagoncal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,9 +46,9 @@ static void	dispatch_sort(t_lst **a, t_lst **b, t_config *cfg)
 {
 	if (!a || !b || !cfg || *a == NULL || is_sorted(a))
 		return ;
-	if (stack_size(*a) == 3)
-		sort_three(a, cfg);
-	if (cfg->algo == 1)
+	if (stack_size(*a) <= 5)
+		sort_small(a, b, cfg);
+	else if (cfg->algo == 1)
 		bubble_sort(a, b, cfg);
 	else if (cfg->algo == 2)
 		chunk_sort(a, b, cfg);

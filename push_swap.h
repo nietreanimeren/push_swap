@@ -6,7 +6,7 @@
 /*   By: kagoncal <kagoncal@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 23:20:20 by mpankrat          #+#    #+#             */
-/*   Updated: 2026/12/09 19:32:51 by kagoncal         ###   ########.fr       */
+/*   Updated: 2026/12/10 13:37:19 by kagoncal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ typedef struct ps_list
 	int				data;
 	struct ps_list	*next;
 	struct ps_list	*prev;
-	int				index;	
+	int				index;
 }	t_lst;
 
 typedef struct s_config
@@ -87,11 +87,15 @@ void	push_chunks_to_b(t_lst **a, t_lst **b, int chunk_size,
 void	rotate_max_to_top(t_lst **b, int pos, int size, t_config *cfg);
 void	pull_sorted_to_a(t_lst **a, t_lst **b, t_config *cfg);
 void	chunk_sort(t_lst **a, t_lst **b, t_config *cfg);
-void	sort_three(t_lst **a, t_config *cfg);
 
 void	assign_indices(t_lst **stack);
 int		get_max_bits(int size);
 void	radix_sort(t_lst **a, t_lst **b, t_config *cfg);
+
+void	sort_three(t_lst **a, t_config *cfg);
+int		get_pos_min(t_lst *stack);
+void	move_min_to_top(t_lst **a, t_config *cfg);
+void	sort_small(t_lst **a, t_lst **b, t_config *cfg);
 
 int		parse_int(const char *str, int *out);
 int		parse_flag(const char *arg, int *strategy, int *bench);

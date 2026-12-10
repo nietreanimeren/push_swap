@@ -4,7 +4,7 @@ FT_PRINTF	= $(PRINTF_DIR)/libftprintf.a
 
 SRCS		= disorder.c push_swap.c lstutils.c bench.c \
 			  operations_1.c operations_2.c operations_3.c \
-			  bubble_sort.c radix_sort.c \
+			  bubble_sort.c radix_sort.c small_sort.c\
 			  chunk_sort.c chunk_sort_utils.c \
 			  parsing.c minilibft.c stackutils.c
 

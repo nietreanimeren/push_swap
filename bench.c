@@ -6,7 +6,7 @@
 /*   By: kagoncal <kagoncal@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 17:47:58 by kagoncal          #+#    #+#             */
-/*   Updated: 2026/12/09 18:25:39 by kagoncal         ###   ########.fr       */
+/*   Updated: 2026/12/10 13:42:11 by kagoncal         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,7 @@ void	print_bench(const t_config *cfg)
 
 	if (cfg == NULL || cfg->bench == 0)
 		return ;
-	pct = (int)(cfg->disorder * 10000.0f);
+	pct = (int)(cfg->disorder * 10000.0f + 0.5f);
 	put_str_fd(2, "\n[bench] disorder:  ");
 	put_nbr_fd(2, pct / 100);
 	put_str_fd(2, ".");
