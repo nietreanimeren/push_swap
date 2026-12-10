@@ -10,10 +10,13 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdlib.h>
-#include <limits.h>
-#include <unistd.h>
-#include "ft_printf/ft_printf.h"
+#ifndef PUSH_SWAP_H
+# define PUSH_SWAP_H
+
+# include <stdlib.h>
+# include <limits.h>
+# include <unistd.h>
+# include "ft_printf/ft_printf.h"
 
 typedef struct ps_list
 {
@@ -104,3 +107,5 @@ void	put_str_fd(int fd, char *s);
 
 void	print_strategy(const t_config *cfg);
 void	print_bench(const t_config *cfg);
+
+#endif
